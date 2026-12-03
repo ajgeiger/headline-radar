@@ -7,8 +7,8 @@ from pathlib import Path
 from models.TopicPipeline import TopicPipeline
 from utils.jobs import JobRunLog, JobRunRecorder
 
-# The longest normal gap between fits: the Prefect schedule runs Tuesday to Saturday.
-EXPECTED_INTERVAL_HOURS = 72
+# The longest normal gap between fits: the Prefect schedule runs on the first of each month.
+EXPECTED_INTERVAL_HOURS = 744
 
 
 def parse_args() -> argparse.Namespace:
