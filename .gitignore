@@ -28,3 +28,6 @@ data/topic_model/
 # Pipeline outputs (rebuild with python -m models.run_topic_model)
 outputs/*
 !outputs/.gitkeep
+
+# Job run records written by each run (rebuild with python -m de.export_job_runs)
+job_health/job_runs.json

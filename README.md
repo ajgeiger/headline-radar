@@ -45,6 +45,10 @@ Some topics pick up publisher boilerplate, such as "targeted news service". The 
 - **[TopicExplorer](models/TopicExplorer.py)** writes one self-contained HTML page: a 2D UMAP map of every unique text colored by topic, a bar chart of topic sizes, and a table of keywords and example texts. It works offline.
 - **[GdeltLoader](de/GdeltLoader.py) and [RssLoader](de/RssLoader.py)** share one base class, [NewsLoader](de/NewsLoader.py), that logs every run and advances the watermark only after a successful load. The GDELT loader walks the 15-minute files from the last watermark, saves progress after each file, and retries a file on the next run if it is not published yet. Files still missing after a 45-minute grace period are skipped.
 
+## Run log for the job health page
+
+Every run of `de.load_news` and `models.run_topic_model` appends a record to `job_health/job_runs.json`: job name, project (`news_topics`), start and end time, status, rows written, the newest data date, the machine, and the error message when it failed. The newest data date comes from the loader watermarks, not from article dates, which can be wrong. A run whose watermark did not move past the previous run is recorded as `stale`. `--run-log` changes the path and `--trigger scheduled` marks scheduled runs. To backfill the log from the `load_runs` table, run `python -m de.export_job_runs`. The file is read by the Job Health Monitor on my portfolio site.
+
 ## How the topic model works
 
 `models/TopicModel.py` works on any list of short texts.
